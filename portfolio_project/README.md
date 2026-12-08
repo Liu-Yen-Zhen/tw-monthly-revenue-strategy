@@ -39,17 +39,16 @@ The final research framing is deliberately conservative:
 
 ## Project documents
 
-### Polished Chinese portfolio deliverables (V6 = current)
+### Chinese portfolio deliverables (V6, superseded by V8)
+
+> 本節為 V6 以前的文件，Sharpe 2.40 等數字已被 V8 取代；最新結果見根目錄 [`README.md`](../README.md) 與 [`reports/strategy_presentation_v8_2.pdf`](../reports/strategy_presentation_v8_2.pdf)。
 
 - [`Taiwan_Monthly_Revenue_Strategy_Resume_Version_ZH_PRO_V6.pdf`](Taiwan_Monthly_Revenue_Strategy_Resume_Version_ZH_PRO_V6.pdf) — 履歷附件版 V6，封面新增作者資訊、KPI 條納入 FRR best diagnostic。
-- [`Taiwan_Monthly_Revenue_Strategy_Talking_Guide_ZH_PRO_V6.pdf`](Taiwan_Monthly_Revenue_Strategy_Talking_Guide_ZH_PRO_V6.pdf) — 面試講稿版 V6，新增 4 題硬核挑戰性 QnA：look-ahead / data snooping、survivorship、capacity / market impact、sector regime 轉換。
 - [`Taiwan_Monthly_Revenue_Strategy_Resume_Version_ZH_PRO_V6.docx`](Taiwan_Monthly_Revenue_Strategy_Resume_Version_ZH_PRO_V6.docx) — 可編輯 Word 版本。
-- [`Taiwan_Monthly_Revenue_Strategy_Talking_Guide_ZH_PRO_V6.docx`](Taiwan_Monthly_Revenue_Strategy_Talking_Guide_ZH_PRO_V6.docx) — 可編輯 Word 版本。
 
 歷史版本（V5 保留作 diff 對照）：
 
 - [`Taiwan_Monthly_Revenue_Strategy_Resume_Version_ZH_PRO_V5.pdf`](Taiwan_Monthly_Revenue_Strategy_Resume_Version_ZH_PRO_V5.pdf)
-- [`Taiwan_Monthly_Revenue_Strategy_Talking_Guide_ZH_PRO_V5.pdf`](Taiwan_Monthly_Revenue_Strategy_Talking_Guide_ZH_PRO_V5.pdf)
 
 ### Underlying research notes
 
@@ -59,8 +58,7 @@ The final research framing is deliberately conservative:
 4. [`04_robustness_dashboard.md`](04_robustness_dashboard.md) — key robustness tables and interpretation.
 5. [`05_execution_and_paper_trading.md`](05_execution_and_paper_trading.md) — execution realism and paper-trading plan.
 6. [`06_limitations_and_next_steps.md`](06_limitations_and_next_steps.md) — honest limitations and roadmap.
-7. [`07_interview_qna.md`](07_interview_qna.md) — likely interview challenges and answers.
-8. [`reproducibility.md`](reproducibility.md) — scripts, reports, and how to reproduce the research artifacts.
+7. [`reproducibility.md`](reproducibility.md) — scripts, reports, and how to reproduce the research artifacts.
 
 ## Selected figures
 

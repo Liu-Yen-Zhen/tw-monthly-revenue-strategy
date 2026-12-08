@@ -9,3 +9,7 @@ env/
 *.log
 
 data/raw/
+
+# 個人準備文件（不公開）
+portfolio_project/07_interview_qna.md
+portfolio_project/*Talking_Guide*

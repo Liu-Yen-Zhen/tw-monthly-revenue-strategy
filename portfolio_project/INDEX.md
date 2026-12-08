@@ -14,7 +14,6 @@ This directory packages the Taiwan Monthly Revenue Surprise Strategy research in
 - `03_research_timeline.md` — how the project evolved.
 - `05_execution_and_paper_trading.md` — why the strategy is not production-ready yet.
 - `06_limitations_and_next_steps.md` — honest roadmap.
-- `07_interview_qna.md` — interview prep.
 - `reproducibility.md` — how to find and rerun artifacts.
 
 ## Core takeaway

@@ -1,0 +1,9 @@
+gate,passed,evidence
+both_oos_splits_positive_total_return,False,"train_2023_test_2024=-5.71%, train_2023_2024_test_2025=60.94%"
+combined_oos_remove_top5_sharpe_positive,True,Sharpe=0.33
+combined_oos_no_semiconductor_sharpe_positive,False,"return=-5.66%, Sharpe=0.05"
+combined_oos_excess_mean_ci_low_positive,False,"95% CI=[-1.15%, 3.48%] per month"
+complete_daily_market_coverage_required,False,"listed=48 dates, otc=814 dates"
+exact_company_announcement_timestamp_required,False,exact rows=0
+point_in_time_universe_required,False,historical listing/delisting/security-status master is not present
+adjusted_price_and_corporate_actions_required,False,daily source contains unadjusted close and turnover only

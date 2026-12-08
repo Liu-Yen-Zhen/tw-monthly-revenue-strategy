@@ -1,0 +1,44 @@
+{
+  "source_root": "../tw_monthly_revenue",
+  "spec_path": "config/v8_locked_research_spec.json",
+  "inputs": [
+    {
+      "path": "../tw_monthly_revenue/data/processed/historical_monthly_revenue_mops_static.csv",
+      "size_bytes": 39011487,
+      "sha256": "3082378c1b3998a951f4b3e019a7b42c1fbfe0f6072398bee06c170d22302d83"
+    },
+    {
+      "path": "../tw_monthly_revenue/data/processed/daily_market_history_2023_present.csv",
+      "size_bytes": 30915842,
+      "sha256": "5aaf840fa777a9a79afeb49ce7d6591bd9e79566d30754b518e0997b606a42a3"
+    }
+  ],
+  "data_audit": {
+    "revenue_rows": 106785,
+    "announcement_quality": {
+      "monthly_summary_no_company_timestamp": 106785
+    },
+    "exact_company_timestamp_rows": 0,
+    "daily_price_rows": 715136,
+    "daily_price_min_date": "2023-01-03",
+    "daily_price_max_date": "2026-05-22",
+    "candidate_rows": 2002,
+    "daily_market_coverage": {
+      "listed": {
+        "rows": 47748,
+        "unique_dates": 48,
+        "min_date": "2023-01-03",
+        "max_date": "2026-01-08"
+      },
+      "otc": {
+        "rows": 667388,
+        "unique_dates": 814,
+        "min_date": "2023-01-03",
+        "max_date": "2026-05-22"
+      }
+    },
+    "selected_oos_market_counts": {
+      "otc": 178
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "version": "V8 research hardening",
+  "status": "frozen_before_oos_recalculation",
+  "research_question": "Does persistent monthly-revenue surprise retain incremental return after train-only thresholds, delayed close execution, costs, sector stress, and clustered inference?",
+  "signal": {
+    "sur_3m_quantile_min": 0.6666666666666666,
+    "momentum_120_20_quantile_max": 0.6666666666666666,
+    "ranking_score": "score_sur_core",
+    "top_n": 8,
+    "industry_cap": 3,
+    "min_avg_turnover_20d_twd": 50000000
+  },
+  "execution": {
+    "entry": "signal_proxy_date_plus_1_trading_day_close",
+    "holding_days": 20,
+    "round_trip_cost": 0.01,
+    "entry_cost_share": 0.005,
+    "exit_cost_share": 0.005,
+    "stop_or_trailing_rule": "none"
+  },
+  "walk_forward": [
+    {
+      "name": "train_2023_test_2024",
+      "train_years": [2023],
+      "test_year": 2024
+    },
+    {
+      "name": "train_2023_2024_test_2025",
+      "train_years": [2023, 2024],
+      "test_year": 2025
+    }
+  ],
+  "inference": {
+    "bootstrap_iterations": 5000,
+    "monthly_block_length": 3,
+    "random_seed": 20260728,
+    "event_cluster": "revenue_month"
+  },
+  "promotion_gates": {
+    "both_oos_splits_positive_total_return": true,
+    "combined_oos_remove_top5_sharpe_positive": true,
+    "combined_oos_no_semiconductor_sharpe_positive": true,
+    "combined_oos_excess_mean_ci_low_positive": true,
+    "complete_daily_market_coverage_required": true,
+    "exact_company_announcement_timestamp_required": true,
+    "point_in_time_universe_required": true,
+    "adjusted_price_and_corporate_actions_required": true
+  }
+}

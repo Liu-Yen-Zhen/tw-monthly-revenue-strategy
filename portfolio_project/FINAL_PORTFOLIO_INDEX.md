@@ -10,8 +10,7 @@ This project tests whether Taiwan monthly revenue disclosures create post-announ
 2. [`02_strategy_card.md`](02_strategy_card.md) — concise strategy summary.
 3. [`04_robustness_dashboard.md`](04_robustness_dashboard.md) — main evidence and stress tests.
 4. [`05_execution_and_paper_trading.md`](05_execution_and_paper_trading.md) — why it is not production-ready yet.
-5. [`07_interview_qna.md`](07_interview_qna.md) — interview framing.
-6. [`reproducibility.md`](reproducibility.md) — paths and scripts.
+5. [`reproducibility.md`](reproducibility.md) — paths and scripts.
 
 ## Portfolio positioning
 
@@ -42,12 +41,11 @@ Avoid saying:
 ### Final Word / PDF deliverables (V6 = current)
 
 - `Taiwan_Monthly_Revenue_Strategy_Resume_Version_ZH_PRO_V6.docx` / `.pdf` — current resume-attachment version. Author block (劉晏禎 / miles891002@gmail.com) on cover; FRR best diagnostic chip added to cover KPI strip.
-- `Taiwan_Monthly_Revenue_Strategy_Talking_Guide_ZH_PRO_V6.docx` / `.pdf` — current interview talking-guide. Includes 4 hardened challenge-style QnAs (look-ahead / data snooping, survivorship / universe, capacity / market impact, sector regime shift).
 
 Historical versions retained for diff / comparison:
 
-- `Taiwan_Monthly_Revenue_Strategy_Resume_Version_ZH_PRO_V5.*` / `Talking_Guide_ZH_PRO_V5.*` — anonymous-cover predecessor.
-- `Taiwan_Monthly_Revenue_Strategy_Resume_Version_ZH_PRO_V3-V4.*` / `Talking_Guide_ZH_PRO_V3-V4.*` — earlier chart-enhanced iterations.
+- `Taiwan_Monthly_Revenue_Strategy_Resume_Version_ZH_PRO_V5.*` — anonymous-cover predecessor.
+- `Taiwan_Monthly_Revenue_Strategy_Resume_Version_ZH_PRO_V3-V4.*` — earlier chart-enhanced iterations.
 - `charts_v3/` — FRR Phase 4.1 charts used across V3–V6.
 
 ### Source markdown / templates
@@ -59,7 +57,6 @@ Historical versions retained for diff / comparison:
 - `04_robustness_dashboard.md`
 - `05_execution_and_paper_trading.md`
 - `06_limitations_and_next_steps.md`
-- `07_interview_qna.md`
 - `08_paper_trading_template.md`
 - `paper_trading_log_template.csv`
 - `reproducibility.md`

@@ -1,100 +1,134 @@
 # Taiwan Monthly Revenue Surprise Strategy
 
-> 台股月營收驚喜策略研究 — 從市場結構假說到 execution-aware validation
+> 台股月營收驚喜策略研究：持續性營收驚喜因子的年度滾動驗證
 
 **作者:** 劉晏禎 (Liu Yen-Zhen) — miles891002@gmail.com
-**性質:** 研究 / paper-trading 專案，非實盤交易系統，非投資建議
+**性質:** 研究 / forward paper-trading 候選，非實盤交易系統，非投資建議
 
 ---
 
-## 研究介紹
+## 結論
 
-研究台灣上市櫃公司「月營收公布制度」是否在公告後 10–20 個交易日造成可觀察的短線 post-disclosure drift，並用業界標準的 robustness gates 檢查策略是否值得進入 paper trading。
+- 凍結 V8 規格後做年度滾動驗證：2024–25 合併 Sharpe **0.84**（2024 為 −0.17、2025 為 1.51），日度組合 Sharpe 0.68、MDD −41.7%。
+- 超額報酬月均值的 bootstrap 95% 信賴區間為 [−1.15%, +3.48%]，跨過 0；移除前五大贏家後 Sharpe 降到 0.33，排除半導體後總報酬轉負。
+- 8 道上線門檻只通過 1 道，結論是**不上線，只做 forward paper trading**。
+- 規格結構是看過全樣本後才凍結的，所以 2024–25 只能算「準樣本外」。真正的樣本外要從 2025-12 之後的營收開始累積。
 
-## 為什麼選這個題目
+完整簡報：[`reports/strategy_presentation_v8_2.pdf`](reports/strategy_presentation_v8_2.pdf)
+完整報告：[`reports/phase5_v8_research_hardening_report.md`](reports/phase5_v8_research_hardening_report.md)
 
-台灣的月營收揭露是全球少見的高頻基本面資訊：
+## 研究問題
 
-- 比季報更頻繁，比新聞更結構化
-- 反映供應鏈訂單、價格、出貨變化
-- 是合法可觀察、可程式化驗證的官方公開資訊
+台灣上市櫃公司每月 10 日前公布上月營收，是比季報更高頻、結構化的公開基本面資訊。這個研究要回答：營收「持續」超出預期的公司，在公告後 20 個交易日內是否還有可交易的價格漂移？扣掉延遲成交與交易成本之後還剩多少？
 
-如果市場參與者需要時間消化 surprise 持續性，repricing 可能不是一天完成，而是分布在公告後的 10–20 個交易日。
+## 訊號與交易規則（V8 凍結）
 
-## 核心成果（V6 履歷附件版 Headline）
+**3M SUR（持續性營收驚喜）**
 
-| 版本 | 設計 | Return | Sharpe | MDD |
-|---|---|---|---|---|
-| **S1 incumbent** | 3M SUR + no-overheated momentum + 20D | +167.5% | ≈2.40 | -7.9% |
-| S1 fixed-20 comparator | 簡潔固定持有 benchmark | +161.9% | 1.55 | -21.2% |
-| Quiet boost | quiet digestion sizing overlay | +174.4% | 1.62 | -21.2% |
-| Conservative execution | next-open + 1.0% 成本 + non-fill stress | +111.9% | 1.24 | -24.9% |
-| **FRR best first-pass** (diagnostic) | 融資去槓桿 + volume absorption | +251.4% | 1.55 | -17.6% |
+```text
+Expected_t = Rev_{t-12} × (1 + 前三個月 YoY 平均)
+u_t        = Rev_t / Expected_t − 1
+SUR-3M     = avg(u_t, u_{t-1}, u_{t-2}) / sd(u_{t-24 .. t-1})
+```
 
-> S1 是 portfolio-grade **v0.1 research candidate**，不是 production-ready alpha。FRR 有訊號但右尾依賴，只作為 S1 的 diagnostic layer。
-
-## 研究紀律：這個專案展示什麼
-
-- 從**市場結構假說**出發，而非指標 mining
-- 用官方月營收建構 SUR-style factor，明確標示資料可得時間
-- 從 proxy backtest 走到完整 robustness gates
-- 保留 promising variants 而非用新版本覆蓋（promising strategy registry）
-- 對 winner dependence / sector dependence / walk-forward OOS / liquidity / cost / execution realism 一個都不省
-- **誠實不升級**（knowing when *not* to promote）——FRR 與 quiet digestion 都不被宣稱為獨立策略
-
-## 主要作品集文件
-
-完整作品集在 [`portfolio_project/`](portfolio_project/) 下：
-- [`Taiwan_Monthly_Revenue_Strategy_Resume_Version_ZH_PRO_V6.pdf`](portfolio_project/Taiwan_Monthly_Revenue_Strategy_Resume_Version_ZH_PRO_V6.pdf) — **履歷附件 PDF**，封面 KPI、章節敘事、12 張圖表
-
-### 研究紀錄與 markdown 文件
-
-| 檔案 | 內容 |
+| 項目 | 規則 |
 |---|---|
-| [`01_methodology_report.md`](portfolio_project/01_methodology_report.md) | 完整研究敘事與流程 |
-| [`02_strategy_card.md`](portfolio_project/02_strategy_card.md) | 一頁策略卡 |
-| [`03_research_timeline.md`](portfolio_project/03_research_timeline.md) | 階段演進史 |
-| [`04_robustness_dashboard.md`](portfolio_project/04_robustness_dashboard.md) | Robustness 表格與解讀 |
-| [`05_execution_and_paper_trading.md`](portfolio_project/05_execution_and_paper_trading.md) | Execution realism 與 paper-trading 計畫 |
-| [`06_limitations_and_next_steps.md`](portfolio_project/06_limitations_and_next_steps.md) | 誠實限制與 roadmap |
-| [`07_interview_qna.md`](portfolio_project/07_interview_qna.md) | 面試挑戰題與回答 |
-| [`reproducibility.md`](portfolio_project/reproducibility.md) | 重現腳本與報告路徑 |
+| 訊號日 | 次月 11 日之後第一個交易日（營收法定 10 日前申報，作為保守代理日） |
+| 選股 | SUR-3M ≥ 訓練期第 67 百分位；120/20 日動能 ≤ 訓練期第 67 百分位；20 日均成交額 ≥ 5,000 萬 |
+| 排序與持股 | 依 SUR 分數排序取前 8 檔，單一產業最多 3 檔；當月入選檔數等權 |
+| 進出場 | 訊號日後 1 個交易日收盤進場，固定持有 20 個交易日後收盤出場 |
+| 成本 | 來回 1.0%；無停損、無移動停利 |
+| 門檻更新 | 每年只用訓練期資料重估分位數門檻，策略結構固定 |
+
+規格檔：[`config/v8_locked_research_spec.json`](config/v8_locked_research_spec.json)
+
+## 結果
+
+**年度滾動樣本外**
+
+| 切分 | 訓練期門檻 | 交易數 | 報酬 | Sharpe | MDD |
+|---|---|---:|---:|---:|---:|
+| 訓練 2023 → 測試 2024 | SUR ≥ 0.6288；動能 ≤ 35.49% | 90 | −5.7% | −0.17 | −20.7% |
+| 訓練 2023–24 → 測試 2025 | SUR ≥ 0.5223；動能 ≤ 32.92% | 88 | +60.9% | 1.51 | −23.1% |
+| 合併 24 個月 | — | 178 | +51.7% | 0.84 | −32.1% |
+| 日度組合（485 日） | — | — | +37.6% | 0.68 | −41.7% |
+
+**壓力測試（同一批樣本外交易）**
+
+| 變體 | 報酬 | Sharpe | MDD |
+|---|---:|---:|---:|
+| 合併基準 | +51.7% | 0.84 | −32.1% |
+| 移除前五大贏家 | +11.7% | 0.33 | −37.7% |
+| 排除半導體 | −5.7% | 0.05 | −39.3% |
+| 只留非電子股 | −1.0% | 0.07 | −18.2% |
+
+**事件窗（月份群聚 bootstrap，n = 178，24 個月份）**
+
+| 窗口 | 平均異常報酬 | 95% CI | p |
+|---|---:|---|---:|
+| 代理日前 [−10, −1] | +1.41% | [+0.05%, +2.67%] | 0.04 |
+| 代理日 [0] | +0.79% | [+0.31%, +1.32%] | < 0.01 |
+| 公告後 [+1, +3] | +0.93% | [+0.26%, +1.56%] | 0.01 |
+| 公告後 [+1, +20] | +2.56% | [+0.45%, +4.53%] | 0.02 |
+
+代理日之前已經累積 +1.41%，所以不能把後續報酬全部歸因於營收公告，可能混有動能、產業與市場環境效應。這裡只能說是「代理日關聯」，不做因果宣稱。
+
+## 為什麼不採用早期的 Sharpe 2.40
+
+早期版本（V6 以前）曾以 Sharpe ≈ 2.40、累積報酬 +167.5% 作為主要結果。檢查後判定這個數字屬於選擇偏誤，不作為績效：
+
+- 它是 phase 3.9（8,208 組）與 phase 3.11（103,680 組）參數搜尋中挑出的最佳組合。
+- 選股門檻用全樣本分位數估計，等於看過未來的分布。
+- 訊號日同日收盤進場；停損與移動停利以收盤觸發、同一收盤出場；成本只算 0.7%。
+- 沒有部位的月份沒有列為持有現金，Sharpe 被高估。
+- 搜尋報告中的「train 2023–24 / test 2025」是選完之後才切開顯示，不是樣本外。
+
+早期報告保留在 `reports/` 作為研究紀錄。
+
+## 已知限制（2026-12 程式稽核）
+
+- **只有上櫃股**：證交所日價抓取程式每次請求只間隔 0.08 秒，遭限流後靜默回傳空值，上市股只有 48 個交易日資料，因此所有版本的回測實際上只有上櫃股，不能稱為「上市櫃全市場」。
+- **資料範圍**：KY 公司未納入；營收資料只用到 2025-11。
+- **公告時間**：沒有公司級公告時間戳，訊號日是保守代理日。
+- **價格與股票池**：股價未還原除權息（對多單偏保守）；股票池不是 point-in-time，可能有存活者偏差。
+- **部位計算**：月報酬以當月實際入選檔數等權，24 個月中有 7 個月不足 8 檔，不是固定 1/8 資金。
+- **營收來源**：MOPS 彙總頁會反映事後更正，屬輕微前視偏誤。
+
+## 下一步
+
+1. 重新抓取證交所日價（限速、重試、覆蓋率檢查），讓上市股進入樣本。
+2. 補抓 KY 公司與 2025-12 之後的營收，以完全不動的 V8 規格做真正的樣本外檢驗。
+3. 建立 point-in-time 股票池與還原價格。
+4. 逐筆記錄 forward paper trading：訊號可見時間、預計成交、滑價與未成交原因。
+
+## 重現
+
+V8 主程式只用 Python 標準函式庫（`matplotlib` 只用來畫圖）。原始資料檔較大，不放在這個 repo，預設從同層的 `../tw_monthly_revenue/` 讀取：
+
+```bash
+python3 scripts/research_hardening_v8.py --source-root /path/to/tw_monthly_revenue
+python3 -m unittest discover -s tests -v
+```
+
+詳見 [`portfolio_project/reproducibility_v8.md`](portfolio_project/reproducibility_v8.md)。
 
 ## Repository 結構
 
 ```text
 .
-├── README.md                  # 本檔
-├── portfolio_project/         # 作品集文件（PDF / DOCX / markdown / charts）
-├── reports/                   # 階段研究報告（phase2 → phase4.1）
-├── scripts/                   # 各階段研究腳本
-├── data/processed/            # FRR Phase 4.1 變體結果 CSV
-└── .gitignore
+├── README.md
+├── config/v8_locked_research_spec.json      # V8 凍結規格
+├── scripts/research_hardening_v8.py         # V8 主程式
+├── tests/test_research_hardening_v8.py      # V8 單元測試
+├── data/processed/v8_*.csv                  # V8 交易、月報酬、門檻、事件窗與上線門檻結果
+├── reports/
+│   ├── strategy_presentation_v8_2.pdf       # V8 簡報
+│   ├── phase5_v8_research_hardening_report.md
+│   └── phase2_* ~ phase4_*                  # 早期研究紀錄
+├── scripts/                                 # 早期各階段研究腳本
+└── portfolio_project/                       # V6 以前的作品集文件（數字已被 V8 取代，保留作紀錄）
 ```
-
-## 已知限制（誠實聲明）
-
-- **Exact timing**：缺公司級歷史公告 timestamp，不宣稱 same-day tradability
-- **Survivorship / universe**：歷史 universe 與下市資料仍待補強
-- **Winner dependence**：remove-winner 後 Sharpe 衰退
-- **Sector concentration**：電子 / 半導體供應鏈依賴明顯，定位需限縮
-- **Execution realism**：開盤跳空、漲停 non-fill、流動性容量需 paper trading 驗證
-
-小結：
-
-> 一個台股月營收 surprise 的 portfolio-grade quant research project，候選策略具有吸引人的 proxy 結果，但仍需 exact announcement timestamps、強化 universe 控制、execution simulation 與 paper-trading 驗證後，才可能宣稱接近實盤。
-
-## 接下來
-
-- Paper trading schema 已建立（`08_paper_trading_template.md`、`paper_trading_log_template.csv`）
-- 下一步是停止追求更高 full-sample Sharpe，改以 paper trading 驗證 operational feasibility
 
 ## License & Disclaimer
 
-僅供研究、學術討論與作品集展示使用。本專案：
-
-- 不下單、不連券商 API、不持有任何資產
-- 結果為歷史 / proxy diagnostics，受資料時間、survivorship、成交、容量、regime 風險影響
-- **非投資建議**
-
-如需轉載或引用研究內容，請聯絡作者：miles891002@gmail.com
+僅供研究、學術討論與作品集展示使用。本專案不下單、不連券商 API、不持有任何資產；結果為歷史回測，受資料時間、存活者偏差、成交、容量與市場環境影響，**非投資建議**。
